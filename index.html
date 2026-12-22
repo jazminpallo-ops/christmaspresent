@@ -233,8 +233,8 @@ a{
     th,td{
         padding:8px 6px}}
 
-/* Christmas e-card opening screen */
-.ecard{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 50% 12%,#a83b4e 0,#852638 48%,#591727 100%);color:#fff8ef;text-align:center;transition:opacity .55s ease,visibility .55s ease}
+/* Christmas e-card */
+.ecard{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 50% 12%,#a83b4e 0,#852638 48%,#591727 100%);color:#fff8ef;text-align:center;transition:opacity .55s ease,visibility .55s ease}
 .ecard.hide{opacity:0;visibility:hidden;pointer-events:none}
 .ecard-inner{width:min(100%,510px);padding:42px 25px;border:1px solid rgba(226,195,144,.55);border-radius:23px;box-shadow:0 24px 70px #310c1c66;position:relative}
 .ecard-inner:before,.ecard-inner:after{content:"✧";position:absolute;color:#e3c28b;font-size:23px}
@@ -248,9 +248,23 @@ a{
 .open-gift{border:0;border-radius:999px;background:#f7e9d4;color:#742033;padding:14px 23px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px #330d1d44}
 .open-gift span{padding-left:10px}.ecard-foot{margin-top:34px;color:#e9c99c;font-size:9px;letter-spacing:.2em}
 @media(max-width:500px){.ecard-inner{padding:38px 19px}.ecard-gift{font-size:42px}}
-\n</style>
+
+</style>
     </head>
 <body>
+
+<div id="ecard" class="ecard">
+  <div class="ecard-inner">
+    <div class="ecard-kicker">A CHRISTMAS SURPRISE FOR YOU</div>
+    <div class="ecard-snow">✦ ❄ ✦</div>
+    <div class="ecard-gift">🎁</div>
+    <h2>Merry Christmas,<br><em>mi amor.</em></h2>
+    <p>I have a little surprise for us...</p>
+    <button class="open-gift" type="button" id="openPresent">Open your present <span>→</span></button>
+    <div class="ecard-foot">WITH LOVE, JAZMIN ♥</div>
+  </div>
+</div>
+
     
 <div class="wrap">
 <header>
@@ -478,17 +492,74 @@ a{
     <span style="color:#b58a51">Merry Christmas, mi amor 🎄</span>
 </footer>
 </div>
-<script>
-function updateCountdown(){const target=new Date('2026-12-29T07:30:00+01:00').getTime();let diff=target-Date.now();if(diff<=0){document.getElementById('countLabel').textContent="Our Amsterdam adventure is here! ❤️";['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='0');return}const d=Math.floor(diff/86400000);diff%=86400000;const h=Math.floor(diff/3600000);diff%=3600000;const m=Math.floor(diff/60000);const s=Math.floor((diff%60000)/1000);document.getElementById('days').textContent=d;document.getElementById('hours').textContent=h;document.getElementById('minutes').textContent=m;document.getElementById('seconds').textContent=s}updateCountdown();setInterval(updateCountdown,1000);document.querySelectorAll('details.acc').forEach(item=>item.addEventListener('toggle',()=>{if(item.open)document.querySelectorAll('details.acc').forEach(other=>{if(other!==item)other.open=false})}));
 
-function openPresent(){
-  const cover=document.getElementById('ecard');
-  cover.classList.add('hide');
-  document.body.style.overflow='auto';
-  window.setTimeout(()=>cover.remove(),650);
-  document.getElementById('welcome')?.scrollIntoView({behavior:'smooth'});
-}
-document.body.style.overflow='hidden';
-\n</script>
+<script>
+(function () {
+  function startPage() {
+    const target = new Date('2026-12-29T07:30:00+01:00').getTime();
+    const ids = ['days', 'hours', 'minutes', 'seconds'];
+
+    function updateCountdown() {
+      const label = document.getElementById('countLabel');
+      let diff = target - Date.now();
+
+      if (diff <= 0) {
+        ids.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = '0';
+        });
+        if (label) label.textContent = 'Our Amsterdam adventure is here! ❤️';
+        return;
+      }
+
+      const days = Math.floor(diff / 86400000);
+      diff %= 86400000;
+      const hours = Math.floor(diff / 3600000);
+      diff %= 3600000;
+      const minutes = Math.floor(diff / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+      [days, hours, minutes, seconds].forEach((value, index) => {
+        const el = document.getElementById(ids[index]);
+        if (el) el.textContent = String(value).padStart(2, '0');
+      });
+    }
+
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+
+    const cover = document.getElementById('ecard');
+    const openButton = document.getElementById('openPresent');
+    if (cover && openButton) {
+      document.body.style.overflow = 'hidden';
+      openButton.addEventListener('click', function () {
+        cover.classList.add('hide');
+        document.body.style.overflow = 'auto';
+        window.setTimeout(function () {
+          if (cover.parentNode) cover.parentNode.removeChild(cover);
+          const intro = document.getElementById('welcome');
+          if (intro) intro.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 600);
+      });
+    }
+
+    document.querySelectorAll('details.acc').forEach(function (item) {
+      item.addEventListener('toggle', function () {
+        if (item.open) {
+          document.querySelectorAll('details.acc').forEach(function (other) {
+            if (other !== item) other.open = false;
+          });
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startPage);
+  } else {
+    startPage();
+  }
+})();
+</script>
+
 </body>
 </html>
