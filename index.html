@@ -232,7 +232,23 @@ a{
         font-size:12px}
     th,td{
         padding:8px 6px}}
-</style>
+
+/* Christmas e-card opening screen */
+.ecard{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 50% 12%,#a83b4e 0,#852638 48%,#591727 100%);color:#fff8ef;text-align:center;transition:opacity .55s ease,visibility .55s ease}
+.ecard.hide{opacity:0;visibility:hidden;pointer-events:none}
+.ecard-inner{width:min(100%,510px);padding:42px 25px;border:1px solid rgba(226,195,144,.55);border-radius:23px;box-shadow:0 24px 70px #310c1c66;position:relative}
+.ecard-inner:before,.ecard-inner:after{content:"✧";position:absolute;color:#e3c28b;font-size:23px}
+.ecard-inner:before{top:17px;left:20px}.ecard-inner:after{bottom:17px;right:20px}
+.ecard-kicker{font-size:10px;letter-spacing:.22em;color:#efd6aa;font-weight:700}
+.ecard-snow{color:#e7c895;letter-spacing:.7em;margin:23px 0 8px}
+.ecard-gift{font-size:48px;margin:8px 0}
+.ecard h2{font-family:Georgia,serif;font-size:clamp(39px,9vw,60px);line-height:1.02;letter-spacing:-.04em;color:#fff8ef;margin:13px 0}
+.ecard h2 em{font-weight:400;color:#f0d4a5}
+.ecard p{color:#f4e3d8;margin:15px 0 26px;font-family:Georgia,serif;font-size:19px}
+.open-gift{border:0;border-radius:999px;background:#f7e9d4;color:#742033;padding:14px 23px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px #330d1d44}
+.open-gift span{padding-left:10px}.ecard-foot{margin-top:34px;color:#e9c99c;font-size:9px;letter-spacing:.2em}
+@media(max-width:500px){.ecard-inner{padding:38px 19px}.ecard-gift{font-size:42px}}
+\n</style>
     </head>
 <body>
     
@@ -245,7 +261,7 @@ a{
     <p class="subtitle">29–30 December 2026 · Two days, one night, just us.</p>
     <div class="snow">✦ ❄ ✦</div>
 </header>
-<div class="card intro">
+<div class="card intro" id="welcome">
     <h2>Hi amor 🥰</h2>
     <p>I made this little page so you have all the details for our Christmas adventure. A new city, pretty canals, good food and time together — with absolutely no pressure to do everything.</p>
     <p>We'll make a little plan, see where the day takes us and enjoy being away together.</p>
@@ -464,6 +480,15 @@ a{
 </div>
 <script>
 function updateCountdown(){const target=new Date('2026-12-29T07:30:00+01:00').getTime();let diff=target-Date.now();if(diff<=0){document.getElementById('countLabel').textContent="Our Amsterdam adventure is here! ❤️";['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='0');return}const d=Math.floor(diff/86400000);diff%=86400000;const h=Math.floor(diff/3600000);diff%=3600000;const m=Math.floor(diff/60000);const s=Math.floor((diff%60000)/1000);document.getElementById('days').textContent=d;document.getElementById('hours').textContent=h;document.getElementById('minutes').textContent=m;document.getElementById('seconds').textContent=s}updateCountdown();setInterval(updateCountdown,1000);document.querySelectorAll('details.acc').forEach(item=>item.addEventListener('toggle',()=>{if(item.open)document.querySelectorAll('details.acc').forEach(other=>{if(other!==item)other.open=false})}));
-</script>
+
+function openPresent(){
+  const cover=document.getElementById('ecard');
+  cover.classList.add('hide');
+  document.body.style.overflow='auto';
+  window.setTimeout(()=>cover.remove(),650);
+  document.getElementById('welcome')?.scrollIntoView({behavior:'smooth'});
+}
+document.body.style.overflow='hidden';
+\n</script>
 </body>
 </html>
